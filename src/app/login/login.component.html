@@ -1,0 +1,37 @@
+<div class="login-bg">
+  <div class="login-card shadow-lg animate-in">
+
+    <div class="text-center mb-3">
+      <div class="logo-circle">CJ</div>
+      <h4 class="mt-2 mb-0">Catálogo JWT</h4>
+      <small class="text-muted">Acceso al sistema</small>
+    </div>
+
+    <div class="mb-2">
+      <label class="form-label mb-1">Usuario</label>
+      <input class="form-control"
+             [(ngModel)]="username"
+             placeholder="Ingrese su usuario">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label mb-1">Contraseña</label>
+      <input class="form-control"
+             type="password"
+             [(ngModel)]="password"
+             placeholder="Ingrese su contraseña">
+    </div>
+
+    <div class="text-danger text-center small mb-2" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <button class="btn btn-primary w-100"
+            (click)="login()"
+            [disabled]="loading">
+      <span *ngIf="!loading">Ingresar</span>
+      <span *ngIf="loading">Ingresando...</span>
+    </button>
+
+  </div>
+</div>

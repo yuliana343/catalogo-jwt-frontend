@@ -1,0 +1,57 @@
+<div class="page animate-in">
+  <div class="container py-4">
+
+    <div class="topbar mb-3">
+      <div>
+        <h3 class="m-0">Catálogo de Productos</h3>
+        <small class="text-muted">Backend Spring Boot + JWT</small>
+      </div>
+      <button class="btn btn-outline-danger btn-sm" (click)="logout()">
+        Cerrar sesión
+      </button>
+    </div>
+
+    <div class="card shadow-sm p-3 mb-3">
+      <label class="form-label mb-1">Seleccione categoría</label>
+
+      <select class="form-select"
+              [(ngModel)]="selectedCategoryId"
+              (change)="onCategoryChange()">
+        <option [ngValue]="null">-- Seleccione --</option>
+        <option *ngFor="let c of categories" [ngValue]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+    </div>
+
+    <div class="card shadow-sm p-3">
+      <div *ngIf="loading" class="alert alert-info mb-2">
+        Cargando productos...
+      </div>
+
+      <div *ngIf="message && !loading" class="alert alert-secondary mb-2">
+        {{ message }}
+      </div>
+
+      <table class="table table-hover mb-0" *ngIf="products.length > 0">
+        <thead class="table-dark">
+          <tr>
+            <th style="width: 80px;">ID</th>
+            <th>Nombre</th>
+            <th style="width: 120px;">Precio</th>
+            <th>Categoría</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of products" class="row-anim">
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>S/ {{ p.price }}</td>
+            <td>{{ p.category.name }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
